@@ -1,3 +1,6 @@
+v1.1.6
+- [빌드] GitHub Actions에서 .NET 10 Release 빌드 후 DLL 갱신.
+
 v1.1.5
 - [수정] Harmony 패치 탐색 시 어셈블리를 명시해 obsolete 경고 제거.
 - [수정] GitHub Actions의 CHANGELOG 공백 검사 실패 수정.
