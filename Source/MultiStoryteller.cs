@@ -26,7 +26,7 @@ namespace Lilly.MultiStoryteller
         public MultiMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<MultiSettings>();
-            new Harmony("Lilly.MultiStoryteller").PatchAll();
+            new Harmony("Lilly.MultiStoryteller").PatchAll(typeof(MultiMod).Assembly);
         }
         public override string SettingsCategory() => "Lilly Multi Storyteller";
         public override void DoSettingsWindowContents(Rect rect)

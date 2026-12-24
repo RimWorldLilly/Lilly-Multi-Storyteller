@@ -79,8 +79,9 @@ jobs:
           $about.Save((Join-Path $PWD "About/About.xml"))
 
           $entry = "v$newVersion" + [Environment]::NewLine + "- [빌드] GitHub Actions에서 .NET 10 Release 빌드 후 DLL 갱신." + [Environment]::NewLine + [Environment]::NewLine
-          $oldLog = Get-Content "CHANGELOG.txt" -Raw
-          Set-Content -Path "CHANGELOG.txt" -Value ($entry + $oldLog) -Encoding utf8
+          $oldLog = (Get-Content "CHANGELOG.txt" -Raw).Trim()
+          $newLog = $entry + $oldLog
+          Set-Content -Path "CHANGELOG.txt" -Value $newLog -Encoding utf8 -NoNewline
 
           git add -- "About/About.xml" "CHANGELOG.txt"
           git diff --cached --check

@@ -1,3 +1,7 @@
+v1.1.5
+- [수정] Harmony 패치 탐색 시 어셈블리를 명시해 obsolete 경고 제거.
+- [수정] GitHub Actions의 CHANGELOG 공백 검사 실패 수정.
+
 v1.1.4
 - [빌드] .NET SDK 10 검사와 Release 산출물 검증을 Build.bat에 추가.
 - [빌드] GitHub Actions에서 RimWorldModBase 참조 DLL로 빌드하고 생성 DLL을 저장소에 반영하도록 구성.
