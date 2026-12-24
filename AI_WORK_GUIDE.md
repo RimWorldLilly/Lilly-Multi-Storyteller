@@ -1,9 +1,9 @@
 # AI 작업 가이드
 
-- 저장소: RimWorldLilly/Lilly-Multi-Storyteller, main
-- 대상: RimWorld 1.7, .NET SDK 10
-- 현재 상태: 기획 단계. C# 및 모드 리소스 미구현.
-- 설계 및 테스트 상태: [plan.md](plan.md)
-- 공통 규칙: [RimWorldModBase](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
-- 기본 월드 스토리텔러를 교체하지 않는다. 추가 스토리텔러의 중복 등록과 고정 상한 없는 구성을 유지한다.
-- 게임 API는 1.7 참조 DLL과 대조하고 미검증 패치 대상을 확정하지 않는다.
+- 대상: RimWorld 1.7, .NET SDK 10. PackageId Lilly.MultiStoryteller.
+- 공통 지침: https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD
+- Source/MultiStoryteller.cs: 설정, 게임별 추가 Storyteller 저장, Find.Storyteller 문맥 패치 및 기본 틱 후 실행.
+- 기본 월드 스토리텔러는 교체하지 않는다. 중복 및 고정 상한 없는 추가 수량을 유지한다.
+- 추가 인스턴스 실행 중에만 Find.Storyteller를 임시 전환하고 finally에서 복원한다. 직접 Game.storyteller 참조는 전환되지 않는다.
+- 원본 Storyteller.ExposeData는 컴포넌트 상태 자체를 저장하지 않는다. 저장·로드 후 타이머 재초기화 여부를 검증해야 한다.
+- 실제 DLL 빌드 및 게임 테스트 미실행. plan.md 참조.

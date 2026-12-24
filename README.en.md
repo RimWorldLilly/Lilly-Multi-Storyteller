@@ -1,7 +1,7 @@
 # Lilly Multi Storyteller
 
-A RimWorld 1.7 multi-storyteller mod, currently in planning. No playable release exists yet.
+RimWorld 1.7 mod that retains the world storyteller and adds configurable extra storytellers. In mod settings use + / - to set the number of each storyteller. Duplicates are allowed without a fixed cap. Extras inherit the world difficulty and are stored per save; the desired counts are global mod settings.
 
-The goal is to retain the world-selected storyteller and add multiple storytellers through mod settings, including duplicates, with no fixed count limit. Independent event state and save/load persistence are planned.
+Requires Harmony. Experimental: in-game validation, component-state persistence and compatibility testing remain outstanding. Events may become much more frequent.
 
-See [plan.md](plan.md) for design and unverified items.
+[Development plan](plan.md)
