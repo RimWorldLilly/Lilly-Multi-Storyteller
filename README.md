@@ -4,4 +4,4 @@
 
 # Lilly Multi Storyteller
 
-RimWorld 1.7 다중 스토리텔러 모드. 현재 기획 단계입니다.
+RimWorld 1.7 다중 스토리텔러 모드입니다. 초기 구현이 완료되었으며, 빌드 및 게임 내 검증을 진행합니다.
