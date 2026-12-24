@@ -10,7 +10,8 @@
 - [~] 설정 UI 및 수량 관리: Source/MultiStoryteller.cs
 - [~] 기본 StorytellerTick 이후 추가 인스턴스 실행 및 Find.Storyteller 문맥 전환.
 - [~] GameComponent를 통한 인스턴스 저장.
-- [?] 실제 1.7 DLL 빌드 및 게임 테스트.
+- [x] T7a: GitHub Actions에서 .NET SDK 10 Release 빌드 성공 및 DLL 생성 확인. Run #2, 0 warnings / 0 errors.
+- [ ] T7b: 실제 게임 실행 및 모드 옵션 UI 확인.
 
 ## 기술 근거
 RimWorldLib의 Assembly-CSharp/RimWorld/Storyteller.cs에서 생성자, StorytellerTick, ExposeData를 확인했다. Find.Storyteller는 Current.Game.storyteller를 반환한다. 원본 Storyteller는 컴포넌트를 재초기화하며 모든 컴포넌트 내부 상태를 직렬화하지 않는다. 일부 게임 상태(대상 StoryState, 적응도 등)는 공유된다. 직접 Game.storyteller를 참조하는 코드와 다른 모드의 동작은 별도 검증이 필요하다.
@@ -22,6 +23,12 @@ RimWorldLib의 Assembly-CSharp/RimWorld/Storyteller.cs에서 생성자, Storytel
 - [ ] T4: 저장·불러오기 후 큐와 컴포넌트 타이머 확인.
 - [ ] T5: 다수 인스턴스 성능 및 예외 확인.
 - [ ] T6: 다른 스토리텔러 모드와 호환성.
-- [ ] T7: Release 빌드 및 게임 내 UI 확인.
+- [ ] T7b: 게임 내 UI 및 동작 확인.
 
-빌드 및 게임 테스트 미실행. 설정은 전역이며 세이브별 인스턴스와 동기화된다. 누락된 Def는 건너뛴다. 수량 감소 시 뒤쪽 인스턴스를 제거한다.
+설정은 전역이며 세이브별 인스턴스와 동기화된다. 누락된 Def는 건너뛴다. 수량 감소 시 뒤쪽 인스턴스를 제거한다.
+
+## 현재 검증 결과
+- 컴파일: 통과. GitHub Actions Windows 러너, .NET SDK 10.0.405, Release 구성.
+- 산출물: `Assemblies/LillyMultiStoryteller.dll` 생성 및 저장소 반영 완료.
+- 컴파일 진단: 0 warnings, 0 errors.
+- 게임 실행·세이브/로드·UI·호환성 테스트: 아직 수행하지 않음.

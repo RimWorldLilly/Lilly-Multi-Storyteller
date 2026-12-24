@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Multi Storyteller</name>
   <packageId>Lilly.MultiStoryteller</packageId>
@@ -22,5 +22,5 @@ Adds configurable duplicate storytellers alongside the world storyteller.
 
 More details: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
 Source code: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.6</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.7</modVersion>
 </ModMetaData>
