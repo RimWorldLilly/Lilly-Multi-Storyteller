@@ -1,3 +1,6 @@
+v1.2.21
+- [빌드] GitHub Actions에서 .NET 10 Release 빌드 후 DLL 갱신.
+
 v1.2.20
 - [수정] About의 modIconPath를 RimWorld 텍스처 리소스 키(Lilly_64)로 수정하여 모드 아이콘 로딩 오류 해결.
 
