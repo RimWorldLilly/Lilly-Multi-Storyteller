@@ -1,4 +1,4 @@
-v1.2.18
+v1.2.20
 - [수정] About의 modIconPath를 RimWorld 텍스처 리소스 키(Lilly_64)로 수정하여 모드 아이콘 로딩 오류 해결.
 
 v1.2.17
