@@ -8,7 +8,7 @@ Use the + / - controls in Mod Options to set the number of extra instances for e
 ## Storyteller editor
 Press **Edit** beside a storyteller to create a separate editable StorytellerDef clone. The source definition is not modified. The clone appears as its own entry in the list and can be added with the + control.
 
-The editor supports scalar fields on StorytellerDef and StorytellerCompProperties: booleans, numbers, strings, enums, and Def references. Components can be added, removed, and reordered. Profiles and overrides are stored in global mod settings and the cloned definitions are registered again during mod initialization.
+The editor lets you rename the clone and supports scalar fields on StorytellerDef and StorytellerCompProperties: booleans, numbers, strings, enums, and Def references. Components can be added, removed, and reordered. Profiles and overrides are stored in global mod settings and the cloned definitions are registered again during mod initialization.
 
 Lists, SimpleCurve, FloatRange, nested objects, and condition builders are not supported. Existing runtime Storyteller instances are not reconstructed automatically after an edit; changes to an active save require in-game validation.
 

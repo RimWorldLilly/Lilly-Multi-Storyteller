@@ -38,10 +38,17 @@ namespace Lilly.MultiStoryteller
                 return;
             }
 
-            Rect header = new Rect(0f, 0f, inRect.width, 48f);
-            Widgets.Label(new Rect(header.x, header.y, header.width, 24f),
-                "스토리텔러 설정 편집: " + profile.label);
-            Widgets.Label(new Rect(header.x, header.y + 23f, header.width, 22f),
+            Widgets.Label(new Rect(0f, 0f, 160f, 24f), "스토리텔러 설정 편집");
+            Widgets.Label(new Rect(170f, 0f, 92f, 24f), "표시 이름");
+            string editedLabel = Widgets.TextField(
+                new Rect(266f, 0f, inRect.width - 266f, 24f), profile.label ?? string.Empty);
+            if (editedLabel != profile.label && !string.IsNullOrWhiteSpace(editedLabel))
+            {
+                profile.label = editedLabel;
+                MultiStorytellerDefManager.ApplyProfileMetadata(def, profile);
+                settings.Write();
+            }
+            Widgets.Label(new Rect(0f, 25f, inRect.width, 22f),
                 "원본: " + profile.sourceDefName + "   /   수정값은 프로필에 저장되며 게임 시작 시 다시 적용됩니다.");
 
             Rect outRect = new Rect(0f, 52f, inRect.width, inRect.height - 88f);
