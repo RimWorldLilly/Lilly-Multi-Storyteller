@@ -11,10 +11,25 @@ namespace Lilly.MultiStoryteller
     public sealed class MultiSettings : ModSettings
     {
         public List<string> extraDefs = new List<string>();
+        public List<MultiStorytellerProfile> profiles = new List<MultiStorytellerProfile>();
+
+        public string AllocateProfileDefName(string sourceDefName)
+        {
+            string baseName = "LillyMulti_" + sourceDefName;
+            string candidate = baseName;
+            int suffix = 2;
+            while ((profiles != null && profiles.Any(p => p != null && p.customDefName == candidate)) ||
+                   DefDatabase<StorytellerDef>.GetNamedSilentFail(candidate) != null)
+                candidate = baseName + "_" + suffix++;
+            return candidate;
+        }
+
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref extraDefs, "extraDefs", LookMode.Value);
+            Scribe_Collections.Look(ref profiles, "storytellerProfiles", LookMode.Deep);
             if (extraDefs == null) extraDefs = new List<string>();
+            if (profiles == null) profiles = new List<MultiStorytellerProfile>();
         }
     }
 
@@ -26,6 +41,7 @@ namespace Lilly.MultiStoryteller
         public MultiMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<MultiSettings>();
+            MultiStorytellerDefManager.RegisterSavedProfiles();
             new Harmony("Lilly.MultiStoryteller").PatchAll(typeof(MultiMod).Assembly);
         }
         public override string SettingsCategory() => "Lilly Multi Storyteller";
@@ -49,19 +65,56 @@ namespace Lilly.MultiStoryteller
                 var d = defs[i];
                 int count = Settings.extraDefs.Count(x => x == d.defName);
                 float y = i * 36f;
-                Widgets.Label(new Rect(0f, y, inner.width - 200f, 32f),
+                float labelWidth = Mathf.Max(100f, inner.width - 312f);
+                Widgets.Label(new Rect(0f, y, labelWidth, 32f),
                     (d.modContentPack?.Name ?? "") + " / " + d.LabelCap);
-                if (Widgets.ButtonText(new Rect(inner.width - 196f, y, 44f, 30f), "-"))
+                if (Widgets.ButtonText(new Rect(inner.width - 304f, y, 42f, 30f), "-"))
                 {
                     int index = Settings.extraDefs.LastIndexOf(d.defName);
                     if (index >= 0) Settings.extraDefs.RemoveAt(index);
                 }
-                Widgets.Label(new Rect(inner.width - 146f, y, 80f, 30f), count.ToString());
-                if (Widgets.ButtonText(new Rect(inner.width - 62f, y, 58f, 30f), "+"))
+                Widgets.Label(new Rect(inner.width - 258f, y, 64f, 30f), count.ToString());
+                if (Widgets.ButtonText(new Rect(inner.width - 188f, y, 44f, 30f), "+"))
                     Settings.extraDefs.Add(d.defName);
+                if (Widgets.ButtonText(new Rect(inner.width - 136f, y, 128f, 30f), "LMS.Edit".Translate()))
+                    EditStoryteller(d);
             }
             Widgets.EndScrollView();
         }
+        private void EditStoryteller(StorytellerDef source)
+        {
+            if (source == null || Settings == null)
+                return;
+
+            MultiStorytellerProfile profile = Settings.profiles.FirstOrDefault(
+                p => p != null && p.customDefName == source.defName);
+            if (profile == null)
+                profile = Settings.profiles.FirstOrDefault(
+                    p => p != null && p.sourceDefName == source.defName);
+
+            if (profile == null)
+            {
+                string customDefName = Settings.AllocateProfileDefName(source.defName);
+                profile = new MultiStorytellerProfile(
+                    source.defName, customDefName, source.LabelCap + " (Lilly)");
+                Settings.profiles.Add(profile);
+
+                if (!MultiStorytellerDefManager.Register(profile))
+                {
+                    Settings.profiles.Remove(profile);
+                    Messages.Message("스토리텔러 복제에 실패했습니다. 로그를 확인하세요.",
+                        MessageTypeDefOf.RejectInput, false);
+                    return;
+                }
+
+                Settings.Write();
+                Messages.Message("편집용 스토리텔러 복제본을 만들었습니다. 원본은 변경되지 않습니다.",
+                    MessageTypeDefOf.PositiveEvent, false);
+            }
+
+            Find.WindowStack.Add(new Dialog_MultiStorytellerProfileEditor(profile, Settings));
+        }
+
         public override void WriteSettings() { base.WriteSettings(); }
     }
 

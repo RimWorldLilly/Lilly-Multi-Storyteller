@@ -4,7 +4,7 @@
   <packageId>Lilly.MultiStoryteller</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Lilly-Multi-Storyteller</url>
-  <modIconPath>Lilly_64</modIconPath>
+  <modIconPath>Textures/Lilly_64</modIconPath>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -17,10 +17,11 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>월드 기본 스토리텔러를 유지하면서 추가 스토리텔러를 중복 등록합니다.
-Adds configurable duplicate storytellers alongside the world storyteller.
+  <description>월드 기본 스토리텔러를 유지하면서 추가 스토리텔러를 등록하고, 원본을 보존하는 편집용 복제 스토리텔러를 만들 수 있습니다.
+Adds configurable duplicate storytellers and editable clones while preserving the source definitions.
 
 More details: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
+Editor reference implementation: https://github.com/RimWorldLilly/Lilly-Custom-Storyteller
 Source code: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller
 
 [저작권 및 라이선스]
@@ -32,5 +33,5 @@ Source code: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.11</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.0</modVersion>
 </ModMetaData>
