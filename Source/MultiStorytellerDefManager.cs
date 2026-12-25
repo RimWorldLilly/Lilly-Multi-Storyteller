@@ -552,7 +552,7 @@ namespace Lilly.MultiStoryteller
                     BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
                 foreach (FieldInfo field in fields)
                 {
-                    if (field.IsStatic || field.IsNotSerialized || field.FieldType.IsPointer ||
+                    if (field.IsStatic || Attribute.IsDefined(field, typeof(NonSerializedAttribute), true) || field.FieldType.IsPointer ||
                         Attribute.IsDefined(field, typeof(UnsavedAttribute), true))
                         continue;
                     try

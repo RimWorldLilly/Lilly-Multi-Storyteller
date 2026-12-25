@@ -246,7 +246,7 @@ namespace Lilly.MultiStoryteller
         private bool IsEditable(FieldInfo field)
         {
             Type type = field.FieldType;
-            if (field.IsStatic || field.IsInitOnly || field.IsNotSerialized ||
+            if (field.IsStatic || field.IsInitOnly || Attribute.IsDefined(field, typeof(NonSerializedAttribute), true) ||
                 Attribute.IsDefined(field, typeof(UnsavedAttribute), true))
                 return false;
 
