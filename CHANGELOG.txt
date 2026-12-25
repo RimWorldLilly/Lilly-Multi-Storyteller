@@ -1,3 +1,6 @@
+v1.2.13
+- [빌드] GitHub Actions에서 .NET 10 Release 빌드 후 DLL 갱신.
+
 v1.2.0
 - [기능] 원본 StorytellerDef를 보존하는 편집용 복제 프로필 추가.
 - [기능] 스토리텔러 기본 필드 및 컴포넌트 스칼라 필드 편집 지원.
