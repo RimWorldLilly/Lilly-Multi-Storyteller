@@ -17,21 +17,31 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description>월드 기본 스토리텔러를 유지하면서 추가 스토리텔러를 등록하고, 원본을 보존하는 편집용 복제 스토리텔러를 만들 수 있습니다.
-Adds configurable duplicate storytellers and editable clones while preserving the source definitions.
+  <description>[한국어]
+RimWorld 1.7에서 월드 기본 스토리텔러를 유지하면서 추가 스토리텔러 인스턴스를 등록하고, 원본 StorytellerDef를 보존하는 편집용 복제본을 만들어 사용할 수 있는 모드입니다.
 
-More details: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
-Editor reference implementation: https://github.com/RimWorldLilly/Lilly-Custom-Storyteller
-Source code: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller
+[다중 스토리텔러]
+• 옵션에서 스토리텔러별 + / - 버튼으로 추가 인스턴스 수를 조정합니다.
+• 같은 종류의 스토리텔러를 여러 개 등록할 수 있습니다.
+• 추가 인스턴스는 기본 난이도를 상속하며, 런타임 인스턴스 상태는 세이브별로 저장됩니다.
+• 설정은 게임 전역 Mod Settings에 저장됩니다.
 
-[저작권 및 라이선스]
-저작권자: Copyright (C) 2026 Lilly
-라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
-라이선스 전문: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/LICENSE
+[스토리텔러 편집]
+• 편집 버튼으로 원본 StorytellerDef를 보존하는 별도 복제본을 만듭니다. 복제본은 목록에 독립 항목으로 표시되며 추가 스토리텔러로 사용할 수 있습니다.
+• 표시 이름과 스토리텔러 기본 필드, 컴포넌트의 bool·숫자·문자열·enum·Def 참조 필드를 편집합니다.
+• StorytellerCompProperties 컴포넌트를 추가·삭제하고 순서를 변경할 수 있습니다.
+• 프로필과 편집값은 전역 모드 설정에 저장되고 모드 초기화 시 복원됩니다.
 
-[Copyright &amp; License]
-Copyright holder: Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.21</modVersion>
+[제한 및 호환성]
+Harmony가 필요합니다. 리스트, SimpleCurve, FloatRange, 중첩 객체 및 조건 빌더 편집은 지원하지 않습니다. 기존 세이브의 이미 생성된 런타임 스토리텔러 컴포넌트는 자동 재생성되지 않으므로, 편집 결과의 반영 시점은 새 게임 또는 재시작 흐름에서 확인해야 합니다. 추가 스토리텔러 수가 많으면 사건 발생 빈도와 게임 성능에 영향을 줄 수 있습니다.
+
+[English]
+Keeps the world's selected storyteller while registering additional storyteller instances. You can also create editable StorytellerDef clones without modifying the source definitions. Configure the number of extra instances per storyteller with +/− controls; extra instances inherit the default difficulty and their runtime state is saved per game. The editor supports the display name, scalar fields (bool, numeric, string, enum, and Def references), and adding, removing, or reordering StorytellerCompProperties. Profiles persist in Mod Settings. Lists, SimpleCurve, FloatRange, nested objects, and condition-builder editing are not supported. Existing runtime storyteller components in an active save are not automatically rebuilt. Requires Harmony.
+
+More details:
+https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
+
+Source code:
+https://github.com/RimWorldLilly/Lilly-Multi-Storyteller</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.22</modVersion>
 </ModMetaData>
