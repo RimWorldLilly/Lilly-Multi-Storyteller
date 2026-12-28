@@ -21,7 +21,7 @@
 RimWorld 1.7에서 기본 월드 스토리텔러는 유지하면서, 같은 종류의 추가 스토리텔러 인스턴스를 여러 개 등록할 수 있습니다. 원본 StorytellerDef를 직접 수정하지 않고 별도 편집용 복제본을 만들 수도 있습니다.
 
 [사용 방법]
-1. 옵션 > 모드 설정 > **Lilly Multi Storyteller**를 엽니다.
+1. 옵션 &gt; 모드 설정 &gt; **Lilly Multi Storyteller**를 엽니다.
 2. 목록에서 원하는 스토리텔러를 찾고 **+ / -** 버튼으로 추가 인스턴스 수를 조정합니다. 같은 종류를 여러 번 추가할 수 있습니다.
 3. 설정을 저장하면 추가 인스턴스가 등록되고, 실제 게임에서의 런타임 상태는 각 세이브에 저장됩니다.
 4. 설정을 편집하려면 해당 스토리텔러 행의 **편집** 버튼을 누릅니다. 복제본의 이름, 지원되는 기본 필드와 컴포넌트를 수정하고 컴포넌트를 추가·삭제하거나 순서를 바꿉니다. 생성된 복제본은 목록의 독립 항목으로 나타나며 추가 인스턴스로 선택할 수 있습니다.
@@ -33,7 +33,7 @@ Harmony가 필요합니다. 편집기는 bool, 숫자, 문자열, enum 및 Def �
 Lilly Multi Storyteller keeps the world's selected storyteller while allowing multiple additional instances of the same storyteller. It can also create editable clones without changing the original StorytellerDef.
 
 [How to use]
-1. Open **Options > Mod Settings > Lilly Multi Storyteller**.
+1. Open **Options &gt; Mod Settings &gt; Lilly Multi Storyteller**.
 2. Find a storyteller and use its **+ / -** buttons to change the number of extra instances. The same storyteller can be added more than once.
 3. Save the settings. Additional instances are registered, and their runtime state is stored per save.
 4. To edit a storyteller, click **Edit** on its row. Change the clone's name and supported fields, then add, remove, or reorder its components. The saved clone appears as a separate entry that can be selected for additional instances.
@@ -53,5 +53,5 @@ https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.25</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.26</modVersion>
 </ModMetaData>
