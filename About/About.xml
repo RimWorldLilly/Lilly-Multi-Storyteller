@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Multi Storyteller</name>
   <packageId>Lilly.MultiStoryteller</packageId>
@@ -12,7 +12,6 @@
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
-    
       <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
     </li>
   </modDependencies>
@@ -55,5 +54,5 @@ https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/README.ko.md
 Copyright holder: Copyright (C) 2026 Lilly
 License: GNU General Public License v3.0 only (GPL-3.0-only)
 Full license text: https://github.com/RimWorldLilly/Lilly-Multi-Storyteller/blob/main/LICENSE</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.31</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.32</modVersion>
 </ModMetaData>
