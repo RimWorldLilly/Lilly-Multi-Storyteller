@@ -1,3 +1,6 @@
+v1.2.31
+- Update
+
 v1.2.30
 - [빌드] GitHub Actions에서 .NET 10 Release 빌드 후 DLL 갱신.
 
