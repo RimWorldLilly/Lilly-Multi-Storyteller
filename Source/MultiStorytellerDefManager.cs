@@ -29,8 +29,17 @@ namespace Lilly.MultiStoryteller
 
             if (registered.Contains(profile.customDefName))
             {
-                ApplyProfileMetadata(DefDatabase<StorytellerDef>.GetNamedSilentFail(profile.customDefName), profile);
-                return true;
+                StorytellerDef registeredDef = DefDatabase<StorytellerDef>.GetNamedSilentFail(profile.customDefName);
+                if (registeredDef != null)
+                {
+                    ApplyProfileMetadata(registeredDef, profile);
+                    return true;
+                }
+
+                // The in-memory registration marker must not prevent recovery when the Def vanished.
+                registered.Remove(profile.customDefName);
+                Log.Warning("[Lilly Multi Storyteller] Registered clone is missing from DefDatabase; rebuilding: " +
+                    profile.customDefName);
             }
 
             if (DefDatabase<StorytellerDef>.GetNamedSilentFail(profile.customDefName) != null)
@@ -60,6 +69,52 @@ namespace Lilly.MultiStoryteller
             DefDatabase<StorytellerDef>.Add(clone);
             clone.ResolveReferences();
             registered.Add(clone.defName);
+            return true;
+        }
+
+        public static bool EnsureRegistered(MultiStorytellerProfile profile)
+        {
+            if (profile == null || string.IsNullOrEmpty(profile.sourceDefName) ||
+                string.IsNullOrEmpty(profile.customDefName))
+            {
+                Log.Error("[Lilly Multi Storyteller] Cannot restore a storyteller clone: profile or Def name is missing.");
+                return false;
+            }
+
+            StorytellerDef clone = DefDatabase<StorytellerDef>.GetNamedSilentFail(profile.customDefName);
+            if (clone != null)
+            {
+                if (registered.Contains(profile.customDefName))
+                    return true;
+
+                Log.Error("[Lilly Multi Storyteller] Cannot restore saved clone because its Def name is already occupied " +
+                    "by an untracked Def: " + profile.customDefName);
+                return false;
+            }
+
+            bool staleMarker = registered.Remove(profile.customDefName);
+            Log.Warning("[Lilly Multi Storyteller] Saved storyteller clone is missing; retrying registration. Source=" +
+                profile.sourceDefName + ", Clone=" + profile.customDefName +
+                (staleMarker ? " (stale registration marker removed)." : "."));
+
+            if (!Register(profile))
+            {
+                Log.Error("[Lilly Multi Storyteller] Failed to restore saved storyteller clone. Source=" +
+                    profile.sourceDefName + ", Clone=" + profile.customDefName +
+                    ". Check the preceding registration log for the cause.");
+                return false;
+            }
+
+            clone = DefDatabase<StorytellerDef>.GetNamedSilentFail(profile.customDefName);
+            if (clone == null)
+            {
+                registered.Remove(profile.customDefName);
+                Log.Error("[Lilly Multi Storyteller] Registration returned success but the clone is still absent: " +
+                    profile.customDefName);
+                return false;
+            }
+
+            Log.Message("[Lilly Multi Storyteller] Restored saved storyteller clone: " + profile.customDefName);
             return true;
         }
 

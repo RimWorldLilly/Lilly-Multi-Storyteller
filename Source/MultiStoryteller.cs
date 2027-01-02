@@ -38,6 +38,7 @@ namespace Lilly.MultiStoryteller
         public static MultiSettings Settings;
         private Vector2 scroll;
         private string search = "";
+        private bool deferredProfileRegistrationAttempted;
         public MultiMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<MultiSettings>();
@@ -47,6 +48,14 @@ namespace Lilly.MultiStoryteller
         public override string SettingsCategory() => "Lilly Multi Storyteller";
         public override void DoSettingsWindowContents(Rect rect)
         {
+            // Mod construction can occur before every storyteller Def is ready. Retry saved clones
+            // once the user opens the settings window, after normal Def loading has completed.
+            if (!deferredProfileRegistrationAttempted)
+            {
+                deferredProfileRegistrationAttempted = true;
+                MultiStorytellerDefManager.RegisterSavedProfiles();
+            }
+
             var top = new Rect(rect.x, rect.y, rect.width, 30f);
             Widgets.Label(new Rect(top.x, top.y, 80f, 30f), "LMS.Search".Translate());
             search = Widgets.TextField(new Rect(top.x + 80f, top.y, top.width - 80f, 30f), search);
@@ -110,6 +119,13 @@ namespace Lilly.MultiStoryteller
                 Settings.Write();
                 Messages.Message("편집용 스토리텔러 복제본을 만들었습니다. 원본은 변경되지 않습니다.",
                     MessageTypeDefOf.PositiveEvent, false);
+            }
+
+            if (!MultiStorytellerDefManager.EnsureRegistered(profile))
+            {
+                Messages.Message("편집용 StorytellerDef를 복구하지 못했습니다. Player.log에서 [Lilly Multi Storyteller] 로그를 확인하세요.",
+                    MessageTypeDefOf.RejectInput, false);
+                return;
             }
 
             Find.WindowStack.Add(new Dialog_MultiStorytellerProfileEditor(profile, Settings));
