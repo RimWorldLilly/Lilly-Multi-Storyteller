@@ -19,7 +19,20 @@ namespace Lilly.MultiStoryteller
             if (MultiMod.Settings == null || MultiMod.Settings.profiles == null)
                 return;
             foreach (MultiStorytellerProfile profile in MultiMod.Settings.profiles)
-                Register(profile);
+            {
+                if (profile == null)
+                    continue;
+
+                try
+                {
+                    Register(profile);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error("[Lilly Multi Storyteller] Exception while registering saved profile. Source=" +
+                        profile.sourceDefName + ", Clone=" + profile.customDefName + ": " + ex);
+                }
+            }
         }
 
         public static bool Register(MultiStorytellerProfile profile)
@@ -97,7 +110,19 @@ namespace Lilly.MultiStoryteller
                 profile.sourceDefName + ", Clone=" + profile.customDefName +
                 (staleMarker ? " (stale registration marker removed)." : "."));
 
-            if (!Register(profile))
+            bool registrationSucceeded;
+            try
+            {
+                registrationSucceeded = Register(profile);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[Lilly Multi Storyteller] Exception while restoring saved storyteller clone. Source=" +
+                    profile.sourceDefName + ", Clone=" + profile.customDefName + ": " + ex);
+                return false;
+            }
+
+            if (!registrationSucceeded)
             {
                 Log.Error("[Lilly Multi Storyteller] Failed to restore saved storyteller clone. Source=" +
                     profile.sourceDefName + ", Clone=" + profile.customDefName +
