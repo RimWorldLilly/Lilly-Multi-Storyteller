@@ -6,6 +6,7 @@ on:
       - "**"
     paths:
       - "**/*.cs"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
@@ -47,8 +48,15 @@ jobs:
             if ([string]::IsNullOrWhiteSpace($dllCommit)) { Write-Host "No committed build history for $dllPath"; $shouldBuild = $true; break }
             git merge-base --is-ancestor $sourceCommit $dllCommit
             $ancestorExitCode = $LASTEXITCODE
-            if ($ancestorExitCode -eq 1) { Write-Host "C# sources are newer than $dllPath"; $shouldBuild = $true; break }
+            if ($ancestorExitCode -eq 1) {
+              Write-Host "C# sources are newer than $dllPath"
+              $shouldBuild = $true
+              # The expected Git exit code 1 must not leak as the PowerShell step's exit code.
+              $LASTEXITCODE = 0
+              break
+            }
             if ($ancestorExitCode -ne 0) { throw "Could not compare source and DLL history for $dllPath (exit $ancestorExitCode)." }
+            $LASTEXITCODE = 0
           }
           if ($shouldBuild) {
             Write-Host "A build is required."
